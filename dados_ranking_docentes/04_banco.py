@@ -1,9 +1,3 @@
-"""
-ETAPA 3 - Cria o banco SQLite (ranking_docentes.db) e carrega os dados processados.
-
-Tabelas: centro, departamento, docente, indicadores, score  (+ view vw_ranking)
-Diagrama ER: modelo_banco.md
-"""
 import sqlite3
 from pathlib import Path
 
@@ -13,7 +7,7 @@ BASE = Path(__file__).parent
 PROC = BASE / "data" / "processed"
 DB = BASE / "ranking_docentes.db"
 
-ANO_INICIO, ANO_FIM = 2021, 2025
+ANO_INICIO, ANO_FIM = 2021, 2023
 
 DDL = """
 PRAGMA foreign_keys = ON;

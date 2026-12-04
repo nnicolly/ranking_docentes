@@ -1,26 +1,3 @@
-"""
-ETAPA 1b - Limpeza, ligação das bases e base curada (uma linha por docente).
-
-Entrada : data/raw/...   (gerado por 01_coleta.py)
-Saídas  : data/processed/centros.csv
-          data/processed/departamentos.csv
-          data/processed/docentes_curados.csv   <- uma linha por docente, contagens por dimensão
-          data/processed/relatorio_ligacao.txt  <- taxas de ligação de cada base (para a metodologia)
-
-Decisões (detalhadas em METODOLOGIA.md):
-  * Docente ativo  = vínculo "Ativo Permanente" na base de docentes.
-  * Janela         = 2021 a 2025 (últimos 5 anos completos publicados).
-  * Ensino         = carga horária dedicada em turmas não excluídas de graduação, técnico,
-                     lato e stricto sensu (ligação por SIAPE). O nº de turmas fica como
-                     informação: contar turmas favorecia quem tem muitas subturmas curtas
-                     (ex.: internato de Medicina, ~7 h cada).
-  * Pesquisa       = nº de projetos de pesquisa distintos com orientação de Iniciação
-                     Científica/Tecnológica iniciada no período (ligação por nome do orientador).
-  * Extensão       = nº de ações de extensão distintas coordenadas no período, em situação
-                     válida (ligação por nome do coordenador).
-  * Centro         = sobe pela cadeia "unidade-mãe" a partir da lotação até achar um centro
-                     ou unidade acadêmica especializada de nível mais alto.
-"""
 import glob
 import re
 import unicodedata
@@ -32,7 +9,7 @@ BASE = Path(__file__).parent
 RAW = BASE / "data" / "raw"
 OUT = BASE / "data" / "processed"
 
-ANO_INICIO, ANO_FIM = 2021, 2025
+ANO_INICIO, ANO_FIM = 2021, 2023
 ID_UFRN = "605"  # raiz da hierarquia de unidades
 
 # Situações de extensão que indicam ação que de fato aconteceu / foi aprovada
@@ -154,12 +131,11 @@ def ensino(siapes: set) -> pd.DataFrame:
     t = ler("turmas/*.csv")
     t["ano"] = pd.to_numeric(t.ano, errors="coerce")
     t = t[t.ano.between(ANO_INICIO, ANO_FIM)]
-    # O arquivo "2024.1" do portal contém na verdade turmas de 2024.2 (duplicadas):
-    # remover duplicatas por (turma, docente) resolve.
+    # Remover eventuais duplicatas por (turma, docente).
     t = t.dropna(subset=["siape"])  # linhas sem SIAPE = docentes externos
     antes = len(t)
     t = t.drop_duplicates(["id_turma", "siape"], keep="last")
-    info(f"Turmas: {antes - len(t)} linhas duplicadas removidas (arquivo '2024.1' repete 2024.2)")
+    info(f"Turmas: {antes - len(t)} linhas duplicadas removidas")
     periodos = sorted(t.ano.astype(int).astype(str).str.cat(t.periodo, sep=".").unique())
     info(f"Turmas: períodos presentes após deduplicar: {', '.join(periodos)}")
 

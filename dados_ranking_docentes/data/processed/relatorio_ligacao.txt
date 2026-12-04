@@ -1,16 +1,16 @@
 Docentes na base: 2865 | 'Ativo Permanente': 2380
 Centro encontrado pela hierarquia: 1759 | pelo complemento: 583 | sem centro: 38
 Excluídos por não ter centro acadêmico (lotados em órgãos administrativos): 38 -> ['CORREGEDORIA', 'EBSERH - GERÊNCIA DE ENSINO E PESQUISA', 'EDITORA UNIVERSITÁRIA', 'GABINETE DO REITOR', 'INSTITUTO DE MEDICINA TROPICAL - IMT-RN', 'MUSEU CÂMARA CASCUDO', 'NUCLEO DE PESQUISA EM ALIMENTOS E MEDICAMENTOS', 'NÚCLEO DE ARTE E CULTURA', 'NÚCLEO DE REDES AVANÇADAS', 'PPG - DIRETORIA DE GESTÃO ACADÊMICA', 'PROAE - DIRETORIA DE ASSISTÊNCIA E ATIVIDADE ESTUDANTIL', 'PROEX - COORDENADORIA DE DESENVOLVIMENTO E EMPREENDEDORISMO', 'PROGRAD - COORDENADORIA DE PLANEJAMENTO E AVALIAÇÃO ACADÊMICA', 'PROGRAD - DIRETORIA DE ADMINISTRAÇÃO E CONTROLE ACADÊMICO (DACA)', 'PROGRAD - DIRETORIA DE DESENVOLVIMENTO PEDAGÓGICO (DDPED)', 'PRÓ-REITORIA DE ADMINISTRAÇÃO (PROAD)', 'PRÓ-REITORIA DE ASSUNTOS ESTUDANTIS (PROAE)', 'PRÓ-REITORIA DE EXTENSÃO UNIVERSITÁRIA', 'PRÓ-REITORIA DE GRADUAÇÃO', 'PRÓ-REITORIA DE PESQUISA', 'PRÓ-REITORIA DE PLANEJAMENTO', 'PRÓ-REITORIA DE PÓS GRADUAÇÃO', 'SECRETARIA DE EDUCAÇÃO BÁSICA, TÉCNICA E TECNOLÓGICA DA UFRN', 'SECRETARIA DE GOVERNANÇA INSTITUCIONAL', 'SECRETARIA DE RELAÇOES INTERNACIONAIS', 'SUPERINTENDENCIA DE COMUNICACAO', 'UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE']
-Turmas: 17750 linhas duplicadas removidas (arquivo '2024.1' repete 2024.2)
-Turmas: períodos presentes após deduplicar: 2021.1, 2021.2, 2022.1, 2022.2, 2023.1, 2023.2, 2024.2, 2025.1, 2025.2
-Turmas: 631 vínculos de Formação Complementar descartados
-Turmas: 119626 vínculos turma-docente válidos | ligados a docente ativo: 79.8% (o resto são substitutos, aposentados etc.)
-Pesquisa (IC): 13905 linhas | ligadas a docente ativo: 92.1% | linhas de homônimos: 0 (resolvidas: 0)
-Extensão: 5033 ações descartadas por situação inválida (removida, cancelada, não aprovada...)
-Extensão: 16000 linhas | ligadas a docente ativo: 83.3% | linhas de homônimos: 0 (resolvidas: 0)
+Turmas: 2295 linhas duplicadas removidas
+Turmas: períodos presentes após deduplicar: 2021.1, 2021.2, 2022.1, 2022.2, 2023.1, 2023.2
+Turmas: 401 vínculos de Formação Complementar descartados
+Turmas: 78528 vínculos turma-docente válidos | ligados a docente ativo: 79.4% (o resto são substitutos, aposentados etc.)
+Pesquisa (IC): 8293 linhas | ligadas a docente ativo: 90.4% | linhas de homônimos: 0 (resolvidas: 0)
+Extensão: 2962 ações descartadas por situação inválida (removida, cancelada, não aprovada...)
+Extensão: 9035 linhas | ligadas a docente ativo: 81.6% | linhas de homônimos: 0 (resolvidas: 0)
 
 Base curada: 2342 docentes, 103 departamentos, 20 centros
-  ch_ensino              média=1214.5  mediana=1264  máx=3732  zerados=6%
-  n_turmas               média= 40.7  mediana=  29  máx= 406  zerados=5%
-  n_projetos_pesquisa    média=  1.7  mediana=   1  máx=  21  zerados=43%
-  n_acoes_extensao       média=  4.6  mediana=   2  máx= 204  zerados=34%
+  ch_ensino              média=796.5  mediana= 845  máx=2487  zerados=11%
+  n_turmas               média= 26.6  mediana=  19  máx= 275  zerados=11%
+  n_projetos_pesquisa    média=  1.2  mediana=   0  máx=  13  zerados=51%
+  n_acoes_extensao       média=  2.6  mediana=   1  máx=  71  zerados=46%

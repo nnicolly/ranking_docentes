@@ -1,9 +1,3 @@
-"""
-ETAPA 4 - Sistema web do Ranking de Docentes da UFRN (Streamlit).
-
-Rodar:  python -m streamlit run app.py
-Lê o banco ranking_docentes.db (gerado por 04_banco.py).
-"""
 import sqlite3
 from pathlib import Path
 
@@ -55,7 +49,7 @@ def layout_base(fig: go.Figure, altura: int = 420) -> go.Figure:
 df = carregar()
 
 st.sidebar.title("🎓 Ranking de Docentes")
-st.sidebar.caption("UFRN · dados abertos · 2021–2025")
+st.sidebar.caption("UFRN · dados abertos · 2021–2023")
 pagina = st.sidebar.radio(
     "Página", ["Ranking geral", "Buscar docente", "Gráficos por centro", "Metodologia"]
 )
@@ -159,7 +153,7 @@ elif pagina == "Buscar docente":
     tabela = pd.DataFrame({
         "Dimensão": dims,
         "Peso": [f"{PESOS[k]:.0%}" for k in dims],
-        "Atividade (2021–2025)": [f"{int(d[COL_BRUTO[k]]):,} {UNID_BRUTO[k]}".replace(",", ".") for k in dims],
+        "Atividade (2021–2023)": [f"{int(d[COL_BRUTO[k]]):,} {UNID_BRUTO[k]}".replace(",", ".") for k in dims],
         "Mediana do centro": [f"{colegas[COL_BRUTO[k]].median():,.0f}".replace(",", ".") for k in dims],
         "Percentil no centro": [f"{v:.1f}" for v in valores],
         "Contribuição ao score": [f"{PESOS[k] * v:.1f}" for k, v in zip(dims, valores)],
@@ -203,7 +197,7 @@ elif pagina == "Gráficos por centro":
     fig.update_layout(barmode="stack", xaxis_range=[0, 100])
     st.plotly_chart(layout_base(fig, 600), width="stretch")
 
-    st.markdown("##### Atividade típica (mediana por docente, 2021–2025)")
+    st.markdown("##### Atividade típica (mediana por docente, 2021–2023)")
     st.caption("Cada dimensão tem sua própria escala, por isso são três gráficos separados. "
                "As diferenças entre centros mostram por que a nota é calculada dentro de cada centro.")
     cols = st.columns(3)
@@ -232,7 +226,7 @@ else:
     st.title("Metodologia")
     st.markdown("""
 ### O que o ranking mede
-A atuação de cada docente ativo da UFRN entre **2021 e 2025** nas três atividades-fim da
+A atuação de cada docente ativo da UFRN entre **2021 e 2023** nas três atividades-fim da
 universidade, usando só dados abertos do portal [dados.ufrn.br](https://dados.ufrn.br).
 
 | Dimensão | Indicador | Base de dados | Como liga ao docente |
@@ -269,7 +263,6 @@ universidade, usando só dados abertos do portal [dados.ufrn.br](https://dados.u
   quase não tem projetos depois de 2019. Publicações não estão nos dados abertos.
 - **Pesquisa e Extensão** são ligadas pelo **nome**; cerca de 8% e 17% dos registros
   não casaram com docentes ativos (técnicos, aposentados, substitutos, grafias diferentes).
-- O semestre **2024.1** não está disponível: o arquivo publicado com esse nome repete 2024.2.
 - Docentes que entraram recentemente, ou estiveram afastados (licença, pós-doutorado,
   cargo de gestão), tendem a ter notas menores.
 - Centros com menos de 10 docentes ativos (STI, SEDIS, IIF) são comparados com a UFRN inteira.

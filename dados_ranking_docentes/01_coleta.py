@@ -1,23 +1,3 @@
-"""
-ETAPA 1a - Coleta dos dados abertos da UFRN (portal CKAN dados.ufrn.br).
-
-Usa a API do CKAN (package_show) para descobrir os arquivos CSV de cada base,
-em vez de URLs fixas: se o portal trocar o arquivo, o script continua funcionando.
-
-Bases baixadas:
-  - docentes                          -> cadastro dos docentes (SIAPE, lotação, situação)
-  - unidades                          -> unidades e unidade-mãe (departamento -> centro)
-  - unidades-academicas               -> lista oficial de centros e unidades acadêmicas especializadas
-  - pesquisadores                     -> tabela complementar unidade -> centro
-  - bolsistas-de-iniciacao-cientifica -> dimensão PESQUISA (orientador de IC, com datas)
-  - atividades-de-extensao            -> dimensão EXTENSÃO
-  - turmas (um CSV/semestre)          -> dimensão ENSINO (só os semestres da janela de 5 anos)
-  - projetos-de-pesquisa              -> baixada só para documentar que NÃO serve: o campo
-                                         coordenador está vazio em 99,7% das linhas e a base
-                                         quase não tem projetos depois de 2019.
-
-Saída: data/raw/<base>/<arquivo>.csv
-"""
 import re
 import sys
 from pathlib import Path
@@ -33,8 +13,8 @@ truststore.inject_into_ssl()
 API = "https://dados.ufrn.br/api/3/action/"
 RAW = Path(__file__).parent / "data" / "raw"
 
-# Janela de análise: últimos 5 anos com dados publicados (ver METODOLOGIA.md)
-ANO_INICIO, ANO_FIM = 2021, 2025
+# Janela de análise: 2021 a 2023 (ver METODOLOGIA.md)
+ANO_INICIO, ANO_FIM = 2021, 2023
 
 BASES_UNICAS = [
     "docentes",

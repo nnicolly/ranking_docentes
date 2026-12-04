@@ -1,20 +1,3 @@
-"""
-ETAPA 2 - Cálculo do score e das estrelas.
-
-Entrada : data/processed/docentes_curados.csv, centros.csv
-Saída   : data/processed/ranking.csv
-
-1. Cada indicador vira um PERCENTIL (0-100) calculado DENTRO do centro do docente:
-       percentil = (nº de colegas do centro com valor MENOR) / (nº de colegas - 1) * 100
-   - Quem tem o maior valor do centro fica com 100; quem tem zero atividade fica com 0
-     (empates no zero não ganham pontos).
-   - Como é baseado em posição (ordem), valores extremos (ex.: 204 ações de extensão)
-     não distorcem a escala dos demais.
-   - Centros com menos de MIN_DOCENTES_CENTRO docentes são comparados com a UFRN inteira,
-     porque um percentil entre 1-3 pessoas não tem significado.
-2. Score = 0,40*Ensino + 0,35*Pesquisa + 0,25*Extensão  (0 a 100)
-3. Estrelas: 80-100 = 5 | 60-79 = 4 | 40-59 = 3 | 20-39 = 2 | 0-19 = 1
-"""
 from pathlib import Path
 
 import numpy as np

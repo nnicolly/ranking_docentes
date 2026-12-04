@@ -1,0 +1,40 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Dados brutos e arquivos temporários de download
+dados_ranking_docentes/data/raw/
+data/raw/
+*.part
+
+# Banco de dados gerado localmente (recriado via 04_banco.py)
+*.db
+*.sqlite
+*.sqlite3
+
+# Dados processados (opcional: descomente se não quiser versionar os CSVs gerados)
+# dados_ranking_docentes/data/processed/
+# data/processed/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
