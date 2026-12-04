@@ -1,6 +1,6 @@
 # Ranking de Docentes da UFRN
 
-Ranking dos docentes ativos da Universidade Federal do Rio Grande do Norte nas dimensões de ensino, pesquisa e extensão, calculado a partir dos dados abertos publicados em [dados.ufrn.br](https://dados.ufrn.br). O período analisado vai de 2021 a 2025.
+Ranking dos docentes ativos da Universidade Federal do Rio Grande do Norte nas dimensões de ensino, pesquisa e extensão, calculado a partir dos dados abertos publicados em [dados.ufrn.br](https://dados.ufrn.br). O período analisado vai de 2021 a 2023.
 
 O repositório contém o pipeline de dados (coleta, limpeza e cálculo), um banco SQLite com o resultado e uma aplicação Streamlit para consulta.
 
@@ -26,9 +26,6 @@ O score é então convertido em estrelas: 80–100 (5), 60–79 (4), 40–59 (3)
 
 As decisões de tratamento dos dados estão documentadas em [METODOLOGIA.md](METODOLOGIA.md): critérios de inclusão, filtros aplicados, mapeamento de departamentos para centros e taxas de ligação entre as bases.
 
-## Resultados
-
-Foram avaliados 2.342 docentes com vínculo ativo permanente, distribuídos em 103 departamentos e 20 centros e unidades acadêmicas especializadas. A distribuição por estrelas ficou assim: 130 docentes com 5, 472 com 4, 688 com 3, 619 com 2 e 433 com 1.
 
 ## Execução
 
